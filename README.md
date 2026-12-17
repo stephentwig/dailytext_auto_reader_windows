@@ -1,6 +1,6 @@
 # Daily Reader for Windows
 
-## [CLICK HERE to DOWNLOAD - WINDOWS PC](https://github.com/stephentwig/dailytext_auto_reader_windows/releases/latest/download/Daily-Reader-Windows.exe)
+## [📥 CLICK HERE to DOWNLOAD - WINDOWS PC](https://github.com/stephentwig/dailytext_auto_reader_windows/releases/latest/download/Daily-Reader-Windows.exe)
 
 **Windows 10 and 11** · Runs directly from one file · Requires .NET Framework 4.8 or later
 
