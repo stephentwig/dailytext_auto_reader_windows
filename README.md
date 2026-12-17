@@ -72,4 +72,4 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build.ps1
 
 The output is `build\Daily Reader.exe`. The build creates an unsigned local executable.
 
-Daily Reader is independently developed. The readings and article pictures come from Watchtower Online Library. The app icon and reading banner come from the [macOS project](https://github.com/stephentwig/dailytext_auto_reader_macos/tree/main/App/Resources), which credits the [Android project](https://github.com/thriftydorcas/dailytext-reader) for its artwork.
+Daily Reader is independently developed. The readings and article pictures come from Watchtower Online Library. The app icon and reading banner come from the [macOS project](https://github.com/stephentwig/dailytext_auto_reader_macos/tree/main/App/Resources), which credits the [Android project](https://play.google.com/store/apps/details?id=com.keisha.dailyreader) for its artwork.
