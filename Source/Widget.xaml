@@ -1,0 +1,96 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.FontFamily="Segoe UI" TextElement.Foreground="{DynamicResource Ink}" TextElement.FontSize="14">
+    <Grid.Resources>
+        <Style TargetType="Button" x:Key="GlassButton" BasedOn="{StaticResource Tool}">
+            <Setter Property="Background" Value="{DynamicResource GlassFill}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Glint}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Margin" Value="5,0,0,0"/>
+        </Style>
+    </Grid.Resources>
+    <Border x:Name="Tint" CornerRadius="24">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="{DynamicResource GlassTop}"/>
+                <GradientStop Color="{DynamicResource GlassMiddle}" Offset=".56"/>
+                <GradientStop Color="{DynamicResource GlassEnd}" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+    </Border>
+    <Border x:Name="Reflection" CornerRadius="{Binding CornerRadius, ElementName=Tint}" IsHitTestVisible="False">
+        <Border.Background>
+            <RadialGradientBrush Center=".23,.04" GradientOrigin=".23,.04" RadiusX=".52" RadiusY=".78">
+                <GradientStop Color="{DynamicResource ReflectionColor}"/>
+                <GradientStop Color="#00FFFFFF" Offset="1"/>
+            </RadialGradientBrush>
+        </Border.Background>
+    </Border>
+    <Border x:Name="Sheen" CornerRadius="{Binding CornerRadius, ElementName=Tint}" BorderThickness="1.5">
+        <Border.BorderBrush>
+            <LinearGradientBrush StartPoint=".05,0" EndPoint=".95,1">
+                <GradientStop Color="#F5FFFFFF"/>
+                <GradientStop Color="#30FFFFFF" Offset=".42"/>
+                <GradientStop Color="#40AC8EE7" Offset=".7"/>
+                <GradientStop Color="#C8FFFFFF" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.BorderBrush>
+        <Border.Background>
+            <RadialGradientBrush Center=".88,1" GradientOrigin=".88,1" RadiusX=".62" RadiusY=".85">
+                <GradientStop Color="#64F8B67F"/>
+                <GradientStop Color="#00F8B67F" Offset="1"/>
+            </RadialGradientBrush>
+        </Border.Background>
+    </Border>
+    <Border Margin="2" CornerRadius="{Binding CornerRadius, ElementName=Tint}" BorderThickness="1,1,1,2" IsHitTestVisible="False">
+        <Border.BorderBrush>
+            <LinearGradientBrush StartPoint=".8,0" EndPoint=".2,1">
+                <GradientStop Color="#44FFFFFF"/>
+                <GradientStop Color="#09FFFFFF" Offset=".5"/>
+                <GradientStop Color="#42FFF7FC" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.BorderBrush>
+    </Border>
+    <Grid Margin="21,16,19,17">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <DockPanel>
+            <Button x:Name="CloseWidget" Style="{StaticResource GlassButton}" DockPanel.Dock="Right" ToolTip="Close widget" AutomationProperties.Name="Close widget">
+                <TextBlock Style="{StaticResource Glyph}" FontSize="12" Text="&#xE8BB;"/>
+            </Button>
+            <Button x:Name="Pin" Style="{StaticResource GlassButton}" DockPanel.Dock="Right" ToolTip="Keep on top" AutomationProperties.Name="Keep on top">
+                <TextBlock x:Name="PinIcon" Style="{StaticResource Glyph}" FontSize="14" Text="&#xE718;"/>
+            </Button>
+            <Button x:Name="RefreshWidget" Style="{StaticResource GlassButton}" DockPanel.Dock="Right" ToolTip="Refresh" AutomationProperties.Name="Refresh">
+                <TextBlock Style="{StaticResource Glyph}" FontSize="14" Text="&#xE72C;"/>
+            </Button>
+            <Image x:Name="WidgetIcon" Width="27" Height="27" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality">
+                <Image.Clip><RectangleGeometry Rect="0,0,27,27" RadiusX="6" RadiusY="6"/></Image.Clip>
+            </Image>
+            <TextBlock Text="Daily Text" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </DockPanel>
+        <ScrollViewer x:Name="VerseScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,14,0,14">
+            <StackPanel>
+                <TextBlock x:Name="WidgetDate" Foreground="{DynamicResource Accent}" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock x:Name="WidgetVerse" TextWrapping="Wrap" Margin="0,7,0,0" FontFamily="Georgia" FontSize="20" LineHeight="28" Foreground="{DynamicResource VerseInk}"/>
+                <TextBlock x:Name="WidgetReference" TextWrapping="Wrap" Margin="0,7,0,0" Foreground="{DynamicResource Accent}" FontWeight="SemiBold"/>
+            </StackPanel>
+        </ScrollViewer>
+        <DockPanel Grid.Row="2" LastChildFill="False">
+            <Button x:Name="OpenReader" Padding="14,7" Background="{DynamicResource GlassFill}" Foreground="{DynamicResource Ink}"
+                    BorderBrush="{DynamicResource Glint}" BorderThickness="1" AutomationProperties.Name="Open reader">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Open reader" FontSize="13"/>
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE76C;" Margin="8,0,0,0" FontSize="11"/>
+                </StackPanel>
+            </Button>
+            <Button x:Name="WidgetPlay" DockPanel.Dock="Right" Style="{StaticResource PrimaryAction}" Padding="0" Width="37" Height="37" Margin="7,0,0,0">
+                <Path x:Name="WidgetPlayIcon" Width="12" Height="14" Stretch="Fill" Fill="{DynamicResource PrimaryInk}"/>
+            </Button>
+            <Button x:Name="WidgetStop" DockPanel.Dock="Right" Style="{StaticResource GlassButton}" Width="37" Height="37" ToolTip="Stop" AutomationProperties.Name="Stop">
+                <Rectangle Width="11" Height="11" RadiusX="2" RadiusY="2" Fill="{DynamicResource Ink}"/>
+            </Button>
+        </DockPanel>
+    </Grid>
+</Grid>
