@@ -1,16 +1,24 @@
 # Daily Reader for Windows
 
+## [CLICK HERE to DOWNLOAD - WINDOWS PC](https://github.com/stephentwig/dailytext_auto_reader_windows/releases/latest/download/Daily-Reader-Windows.exe)
+
+**Windows 10 and 11** · Runs directly from one file · Requires .NET Framework 4.8 or later
+
+1. Click the download link above.
+2. Open your **Downloads** folder and double-click **Daily-Reader-Windows.exe**.
+3. Choose a voice and click **Read aloud now**.
+
+If you plan to use the daily schedule, widget at sign-in or voice shortcut, move the file to a permanent folder before setting them up.
+
 Read or listen to today's English scripture and commentary from [Watchtower Online Library](https://wol.jw.org/en/wol/h/r1/lp-e). Schedule a daily reading or keep the scripture on your desktop. This is a Windows companion to [Daily Reader for macOS](https://github.com/stephentwig/dailytext_auto_reader_macos).
 
 ![Daily Reader on Windows in light mode with the scripture, commentary, schedule and voice controls](docs/screenshots/reading.png)
 
 *The screenshots use a sample reading and settings. The app fetches the current reading when you open it.*
 
-## Run Daily Reader
+## Reading and playback
 
-On Windows 10 or 11 with .NET Framework 4.8 or later, [build the app from source](#build-from-source) and open `build\Daily Reader.exe`. The executable is portable. If you plan to use the daily alarm, widget startup or voice shortcut, put it in a permanent folder first.
-
-Choose an English **Reading voice**, adjust **Reading speed**, and select **Read aloud now**. Select **Preview voice** to hear a sample. Use **Aa** to change the reading size. The half-filled circle opens **Appearance**. Choose **Light**, **Dark**, or **System** to follow Windows. Your choice applies to both the reader and the widget.
+Adjust **Reading speed** and select **Preview voice** to hear a sample. Use **Aa** to change the reading size. The half-filled circle opens **Appearance**. Choose **Light**, **Dark**, or **System** to follow Windows. Your choice applies to both the reader and the widget.
 
 Select **Open wol.jw.org** beside the playback controls to open the displayed day's reading. Scroll below the commentary for the cited Watchtower article and its pictures. Select the article title to open the cited passage.
 
@@ -47,11 +55,11 @@ Select **Desktop widget** to show the daily scripture and playback controls on y
 
 Use **… → Start widget at sign-in** to turn automatic startup on or off. A check mark means the shortcut is installed in your Windows Startup folder. It opens the widget in the background at sign-in, independently of the reading schedule. Closing the widget hides it for this session. You can reopen it from the reader or the notification area. Before uninstalling, turn off automatic startup and the daily schedule.
 
-You can also open the widget or start playback directly from PowerShell.
+You can also open the widget or start playback from PowerShell in the folder where you saved the download.
 
 ```powershell
-& '.\build\Daily Reader.exe' --widget
-& '.\build\Daily Reader.exe' --read-today
+& '.\Daily-Reader-Windows.exe' --widget
+& '.\Daily-Reader-Windows.exe' --read-today
 ```
 
 ## Build from source
