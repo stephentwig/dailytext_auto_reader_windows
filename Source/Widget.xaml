@@ -73,7 +73,7 @@
         <ScrollViewer x:Name="VerseScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,14,0,14">
             <StackPanel>
                 <TextBlock x:Name="WidgetDate" Foreground="{DynamicResource Accent}" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"/>
-                <TextBlock x:Name="WidgetVerse" TextWrapping="Wrap" Margin="0,7,0,0" FontFamily="Georgia" FontSize="20" LineHeight="28" Foreground="{DynamicResource VerseInk}"/>
+                <TextBlock x:Name="WidgetVerse" TextWrapping="Wrap" Margin="0,5,0,0" FontFamily="Georgia" FontSize="16" LineHeight="22" Foreground="{DynamicResource VerseInk}"/>
                 <TextBlock x:Name="WidgetReference" TextWrapping="Wrap" Margin="0,7,0,0" Foreground="{DynamicResource Accent}" FontWeight="SemiBold"/>
             </StackPanel>
         </ScrollViewer>

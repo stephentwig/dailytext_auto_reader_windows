@@ -95,6 +95,7 @@ namespace DailyReader
         private bool quitting;
         private bool previewActive;
         private bool starting;
+        private bool scheduledPlayback;
         private DateTime lastAlarmAttempt;
         private DateTime observedDay = DateTime.Today;
 
@@ -214,6 +215,7 @@ namespace DailyReader
             if (DateTime.Today != observedDay)
             {
                 observedDay = DateTime.Today;
+                lastAlarmAttempt = DateTime.MinValue;
                 if (IsVisible || widget != null) await LoadReading(false);
             }
             await TryAlarm();
@@ -430,6 +432,13 @@ namespace DailyReader
                     if (quitting || !ReferenceEquals(args.Prompt, activePrompt)) return;
                     activePrompt = null;
                     previewActive = false;
+                    if (args.Error != null && scheduledPlayback)
+                    {
+                        // Speech can fail after Windows accepts the prompt. Allow a later retry.
+                        preferences.LastScheduledDay = null;
+                        SavePreferences();
+                    }
+                    scheduledPlayback = false;
                     if (args.Error != null) Alert("Playback failed.", args.Error);
                     else SetStatus("");
                     UpdatePlayback();
@@ -468,6 +477,7 @@ namespace DailyReader
                 if (reading == null || reading.Day != Library.Key(DateTime.Today) || (scheduled && !preferences.Due(DateTime.Now))) return;
                 if (StartSpeech(false) && scheduled)
                 {
+                    scheduledPlayback = true;
                     preferences.LastScheduledDay = reading.Day;
                     SavePreferences();
                 }
@@ -519,6 +529,7 @@ namespace DailyReader
             if (activePrompt == null) return;
             activePrompt = null;
             previewActive = false;
+            scheduledPlayback = false;
             speaker.SpeakAsyncCancelAll();
             if (speaker.State == SynthesizerState.Paused) speaker.Resume();
             SetStatus("");
@@ -568,18 +579,26 @@ namespace DailyReader
             var wasEnabled = preferences.Schedule;
             var oldMinutes = preferences.Minutes;
             var oldArmed = preferences.ArmedAt;
+            var oldPlayedDay = preferences.LastScheduledDay;
+            var changed = wasEnabled != enabled || oldMinutes != minutes;
             try
             {
                 if (wasEnabled || enabled) WindowsIntegration.UpdateTask(enabled, minutes);
                 preferences.Schedule = enabled;
                 preferences.Minutes = minutes;
-                if (wasEnabled != enabled || oldMinutes != minutes) preferences.ArmedAt = DateTime.Now;
+                if (changed)
+                {
+                    // Duplicate suppression belongs to the alarm that ran, not every alarm today.
+                    preferences.ArmedAt = DateTime.Now;
+                    preferences.LastScheduledDay = null;
+                }
                 try { preferences.Save(); }
                 catch
                 {
                     if (wasEnabled || enabled) WindowsIntegration.UpdateTask(wasEnabled, oldMinutes);
                     throw;
                 }
+                if (changed) lastAlarmAttempt = DateTime.MinValue;
                 SyncSchedule();
                 EditTime(false);
                 SetStatus("");
@@ -589,6 +608,7 @@ namespace DailyReader
                 preferences.Schedule = wasEnabled;
                 preferences.Minutes = oldMinutes;
                 preferences.ArmedAt = oldArmed;
+                preferences.LastScheduledDay = oldPlayedDay;
                 SyncSchedule();
                 Alert("Could not save the daily schedule.", error);
             }
